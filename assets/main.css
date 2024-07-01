@@ -1,0 +1,136 @@
+.header {
+  position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    border-top: 2px solid var(--background);
+}
+.header .logo {
+  background: var(--background);
+    width: max-content;
+    margin: -4px 0 0px 25px;
+    padding: 9px 9px 4px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+.header .logo img {
+  width: 24px;
+}
+
+main {
+  width: 100%;
+  display: flex;
+  gap: 4rem;
+  flex-wrap: wrap;
+  margin-top: 60px;
+}
+
+.buscador {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+}
+.buscador svg {
+  width: 80px;
+  /* stroke: #5DD25E; */
+  fill: #5DD25E;
+}
+.buscador input {
+  border-radius: 25px;
+  width: 80%;
+  font-size: 1.1rem;
+  padding: 0.5rem 1rem;
+  margin: 0;
+}
+.buscador input:focus {
+  box-shadow: 0 0 0 2px #5DD25E;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  border-bottom: 2px solid var(--border);
+  
+}
+.card .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.card .content-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+}
+form {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: space-between;
+}
+.resultados {
+  padding-bottom: 12px;
+  margin: 0 14px 0 10px;
+}
+.resultados .wrapple-resultados {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.resultados .wrapple-resultados .text {
+  font-size: 1.2rem;
+}
+
+.resultados .wrapple-resultados .val {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.in-small {
+  width: 60px;
+  border: 1px solid transparent;
+}
+
+.switch {
+  border: solid 2px #aaa;
+  width: 35px;
+  height: 15px;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+.switch input[type="checkbox"] {
+  display: none;
+}
+.switch .switch--toggle {
+  position: absolute;
+  width: 35px;
+  height: 20px;
+  transform: translate(12px, 0);
+  transition: transform 0.1s ease-out;
+}
+.switch .switch--toggle:after {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  left: -13px;
+}
+.switch:not(.disabled) input:checked + .switch--toggle {
+  transform: translate(33px, 0);
+}
+.switch.disabled {
+  border-color: #ccc;
+  cursor: default;
+}
+.switch.disabled .switch--toggle {
+  background: #ccc;
+}
