@@ -17,6 +17,10 @@
   width: 24px;
 }
 
+.header .configuracion {
+  display: none;
+}
+
 main {
   width: 100%;
   display: flex;
