@@ -2,6 +2,7 @@ import { $ } from './modules/utils.js'
 import { potenciaFrigorifica } from './modules/potenciaFrigorifica.js'
 import { ampsToKw, selectKwAmps } from './modules/ampsToKw.js'
 import { search } from './modules/buscador.js'
+import { config } from './modules/config.js'
 
 // Escucha el evento click en el botón de calcular potencia frigorífica
 $('.calcular-potencia-frigorifica').addEventListener('click', () => potenciaFrigorifica())
@@ -12,9 +13,6 @@ $('.calcular-amps').addEventListener('click', () => ampsToKw())
 $('.select-kw-amps').addEventListener('click', (e) => selectKwAmps(e))
 
 // Escucha el evento de la tecla ENTER presionada en el input de búsqueda
-$('.search-input').focus()
 $('.search').addEventListener('keydown', (event) => search(event))
 
-$('.config').addEventListener('click', () => {
-    $('.configuracion').style.display = 'block'
-})
+$('.config').addEventListener('click', () => config())
