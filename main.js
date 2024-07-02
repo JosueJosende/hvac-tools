@@ -12,6 +12,7 @@ $('.calcular-amps').addEventListener('click', () => ampsToKw())
 $('.select-kw-amps').addEventListener('click', (e) => selectKwAmps(e))
 
 // Escucha el evento de la tecla ENTER presionada en el input de búsqueda
+$('.search-input').focus()
 $('.search').addEventListener('keydown', (event) => search(event))
 
 $('.config').addEventListener('click', () => {
