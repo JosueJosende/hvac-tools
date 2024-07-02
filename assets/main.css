@@ -15,11 +15,26 @@
 }
 .header .logo img {
   width: 24px;
+  cursor: pointer;
 }
 
 .header .configuracion {
-  display: none;
+  height: 0px;
+  background: var(--background);
+  opacity: 0.9;
+  transition: height 0.4s ease-in-out;
 }
+.header .configuracion .content-config {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem;
+  height: 70%;
+  display: none;
+  
+}
+
+
 
 main {
   width: 100%;
@@ -109,7 +124,7 @@ form {
 }
 
 .switch {
-  border: solid 2px #aaa;
+  border: solid 2px currentColor;
   width: 35px;
   height: 15px;
   border-radius: 15px;
@@ -131,7 +146,7 @@ form {
   content: "";
   width: 15px;
   height: 15px;
-  background: white;
+  background: currentColor;
   border-radius: 50%;
   position: absolute;
   left: -13px;
