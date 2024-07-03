@@ -1,4 +1,4 @@
-import { $, format } from './utils.js'
+import { $, format, calculateAmpsKw } from './utils.js'
 
 // Declaramos las variables que vamos a utilizar
 // dentro del ambito global del módulo, para poder
