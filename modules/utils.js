@@ -1,5 +1,6 @@
 // Selector de elementos del DOM
 export const $ = (el) => document.querySelector(el)
+export const $$ = (selector, context = document) => Array.from(context.querySelectorAll(selector))
 
 // Formateo de números
 export const format = (n, decimals) => String(n.toFixed(decimals).replace('.', ','))
