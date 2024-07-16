@@ -3,13 +3,36 @@ import { google, bing, duckduckgo, ecosia, wikipedia, yahoo } from './icons.js'
 
 let status = 'closed'
 
-export const getConfig = JSON.parse(localStorage.getItem('config'))
+let getConfig = JSON.parse(localStorage.getItem('config'))
+const getConfigSearching = JSON.parse(localStorage.getItem('buscador'))
 
-const acView = $$('.ac-views')
+if (!getConfig) {
+  localStorage.setItem(
+    'config',
+    JSON.stringify({
+      buscador: true,
+      links: true,
+      favoritos: false
+    })
+  )
+
+  getConfig = JSON.parse(localStorage.getItem('config'))
+}
+
+/* if (!getConfigSearching) {
+  localStorage.setItem(
+    'buscador',
+    JSON.stringify({
+      motor: 'https://www.google.com/search?q=',
+      icon: google
+    })
+  )
+} */
+
 const schemeConfig = {
-  buscador: getConfig.buscador ?? true,
-  links: getConfig.links ?? true,
-  favoritos: getConfig.favoritos ?? false
+  buscador: getConfig?.buscador ?? true,
+  links: getConfig?.links ?? true,
+  favoritos: getConfig?.favoritos ?? false
 }
 
 const saveConfig = (config) => {
@@ -22,6 +45,12 @@ const applyConfig = (config) => {
   $('.favoritos').style.display = config.favoritos ? 'flex' : 'none'
 }
 
+if (!getConfig) {
+  saveConfig(schemeConfig)
+  applyConfig(schemeConfig)
+}
+
+const acView = $$('.ac-views')
 for (const ac of acView) {
   schemeConfig[ac.name] = ac.checked
   ac.checked = getConfig[ac.name]
@@ -99,7 +128,7 @@ const schemeMotor = {
   }
 }
 
-const buscador = JSON.parse(localStorage.getItem('buscador'))
+let buscador = JSON.parse(localStorage.getItem('buscador'))
 if (!buscador) {
   localStorage.setItem(
     'buscador',
@@ -110,9 +139,17 @@ if (!buscador) {
       blank: false
     })
   )
+
+  buscador = JSON.parse(localStorage.getItem('buscador'))
 } else {
   $('._blank').checked = buscador.blank
 }
+
+$('.icon-search').innerHTML = buscador['motor-icon']
+
+$('.search-selected').classList.remove('search-selected')
+console.log(buscador['motor-name'], buscador)
+$(`.${buscador['motor-name']}`).classList.add('search-selected')
 
 const $motor = $$('.motor-search')
 for (const motor of $motor) {
