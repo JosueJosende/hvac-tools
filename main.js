@@ -7,11 +7,11 @@ import { currentTheme } from './modules/themeSelector.js'
 
 document.documentElement.className = currentTheme
 
-const buscadorSeleccionado = JSON.parse(localStorage.getItem('buscador'))
+/* const buscadorSeleccionado = JSON.parse(localStorage.getItem('buscador'))
 $('.icon-search').innerHTML = buscadorSeleccionado['motor-icon']
 
 $('.search-selected').classList.remove('search-selected')
-$(`.${buscadorSeleccionado['motor-name']}`).classList.add('search-selected')
+$(`.${buscadorSeleccionado['motor-name']}`).classList.add('search-selected') */
 
 // Escucha el evento click en el botón de calcular potencia frigorífica
 $('.calcular-potencia-frigorifica').addEventListener('click', () => potenciaFrigorifica())
