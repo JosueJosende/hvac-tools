@@ -8,7 +8,8 @@
     "128": "assets/128.png"
   },
   "permissions": [
-    "storage"
+    "storage",
+    "bookmarks"
   ],
   "chrome_url_overrides": {
     "newtab": "index.html"

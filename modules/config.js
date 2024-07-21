@@ -1,74 +1,9 @@
-import { $, $$ } from './utils.js'
-import { google, bing, duckduckgo, ecosia, wikipedia, yahoo } from './icons.js'
+import { $, $$, viewCalendar } from './utils.js'
+import { schemeMotor, schemeWorkers } from '../services/data.js'
+import { getConfigLocalStorage, setConfigLocalStorage } from '../services/api.js'
 
+// Bloque de configuración superior
 let status = 'closed'
-
-let getConfig = JSON.parse(localStorage.getItem('config'))
-const getConfigSearching = JSON.parse(localStorage.getItem('buscador'))
-
-if (!getConfig) {
-  localStorage.setItem(
-    'config',
-    JSON.stringify({
-      buscador: true,
-      links: true,
-      favoritos: false
-    })
-  )
-
-  getConfig = JSON.parse(localStorage.getItem('config'))
-}
-
-/* if (!getConfigSearching) {
-  localStorage.setItem(
-    'buscador',
-    JSON.stringify({
-      motor: 'https://www.google.com/search?q=',
-      icon: google
-    })
-  )
-} */
-
-const schemeConfig = {
-  buscador: getConfig?.buscador ?? true,
-  links: getConfig?.links ?? true,
-  favoritos: getConfig?.favoritos ?? false
-}
-
-const saveConfig = (config) => {
-  localStorage.setItem('config', JSON.stringify(config))
-}
-
-const applyConfig = (config) => {
-  $('.buscador').style.display = config.buscador ? 'flex' : 'none'
-  $('.links').style.display = config.links ? 'flex' : 'none'
-  $('.favoritos').style.display = config.favoritos ? 'flex' : 'none'
-}
-
-if (!getConfig) {
-  saveConfig(schemeConfig)
-  applyConfig(schemeConfig)
-}
-
-const acView = $$('.ac-views')
-for (const ac of acView) {
-  schemeConfig[ac.name] = ac.checked
-  ac.checked = getConfig[ac.name]
-
-  ac.addEventListener('click', (e) => {
-    schemeConfig[e.target.name] = e.target.checked
-
-    // console.log(schemeConfig)
-    saveConfig(schemeConfig)
-    applyConfig(schemeConfig)
-  })
-}
-
-if (getConfig) {
-  applyConfig(getConfig)
-} else {
-  saveConfig(schemeConfig)
-}
 
 export const config = () => {
   if (status === 'closed') {
@@ -80,6 +15,61 @@ export const config = () => {
     $('.content-config').style.display = 'none'
     status = 'closed'
   }
+}
+
+// Bloque de configuración inferior
+
+// Añade trabajadores al select en el dom
+schemeWorkers.forEach((worker) => {
+  const option = document.createElement('option')
+  option.value = worker
+  option.textContent = worker
+
+  $('.select-worker').appendChild(option)
+})
+
+// Capturamos el evento de selección de trabajadores
+$('.select-worker').addEventListener('change', (e) => {
+  schemeConfig.worker = e.target.value
+  saveConfig()
+  applyConfig()
+  viewCalendar()
+})
+
+const schemeConfig = await getConfigLocalStorage()
+//const { buscador, links, favoritos, vacaciones, worker } = schemeConfig
+
+const saveConfig = () => setConfigLocalStorage(schemeConfig)
+
+const applyConfig = () => {
+  $('.buscador').style.display = schemeConfig.buscador ? 'flex' : 'none'
+  $('.links').style.display = schemeConfig.links ? 'flex' : 'none'
+  $('.favoritos').style.display = schemeConfig.favoritos ? 'flex' : 'none'
+  $('.other-tools').style.display = schemeConfig.vacaciones && schemeConfig.worker !== '' ? 'flex' : 'none'
+}
+
+const selectWorker = $('.select-worker')
+const acView = $$('.ac-views')
+
+for (const ac of acView) {
+  ac.checked = schemeConfig[ac.name]
+
+  if (ac.name === 'vacaciones') {
+    selectWorker.style.display = schemeConfig[ac.name] ? 'flex' : 'none'
+    selectWorker.value = schemeConfig.worker
+  }
+
+  ac.addEventListener('click', (e) => {
+    schemeConfig[e.target.name] = e.target.checked
+
+    if (e.target.name === 'vacaciones') {
+      selectWorker.style.display = schemeConfig[e.target.name] ? 'flex' : 'none'
+      selectWorker.value = schemeConfig.worker
+    }
+
+    saveConfig()
+    applyConfig()
+  })
 }
 
 const $btnConfigView = $('.btn-config-view')
@@ -101,33 +91,6 @@ $btnConfigSearch.addEventListener('click', (e) => {
   $configView.style.display = 'none'
 })
 
-const schemeMotor = {
-  ecosia: {
-    motor: 'https://www.ecosia.org/search?method=index&q=',
-    icon: ecosia
-  },
-  google: {
-    motor: 'https://www.google.com/search?q=',
-    icon: google
-  },
-  duckduckgo: {
-    motor: 'https://duckduckgo.com/?q=',
-    icon: duckduckgo
-  },
-  bing: {
-    motor: 'https://www.bing.com/search?q=',
-    icon: bing
-  },
-  yahoo: {
-    motor: 'https://search.yahoo.com/search?p=',
-    icon: yahoo
-  },
-  wikipedia: {
-    motor: 'https://es.wikipedia.org/wiki/',
-    icon: wikipedia
-  }
-}
-
 let buscador = JSON.parse(localStorage.getItem('buscador'))
 if (!buscador) {
   localStorage.setItem(
@@ -148,7 +111,7 @@ if (!buscador) {
 $('.icon-search').innerHTML = buscador['motor-icon']
 
 $('.search-selected').classList.remove('search-selected')
-console.log(buscador['motor-name'], buscador)
+
 $(`.${buscador['motor-name']}`).classList.add('search-selected')
 
 const $motor = $$('.motor-search')
@@ -156,7 +119,6 @@ for (const motor of $motor) {
   motor.addEventListener('click', (e) => {
     const { target } = e
     const { name, value } = target
-    console.log(name, value)
 
     $('.search-selected').classList.remove('search-selected')
     target.parentNode.classList.add('search-selected')

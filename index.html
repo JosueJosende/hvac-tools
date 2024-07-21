@@ -33,15 +33,8 @@
         <!-- Accesos rapidos -->
         <div class="wrapple-shortcuts">
           <div class="links">
-            <h2>Accesos Rapidos</h2>
-            <div class="externos">
-              <a href="https://ksa.carel.com">Carel KSA</a>
-              <a href="https://csuitedocs.carel.com/">Carel c.suite</a>
-            </div>
-            <div class="internos">
-              <a title="Botón derecho mouse, abrir en otra pestaña" target="_blank" href="file:///T:/OFICINA%20TECNICA-LABORATORIO/DOCUMENTOS%20T%C3%89CNICOS%20O.T/ESQUEMA%20ELECTRICOS/NOTAS%20TECNICAS%20pdf/HITECSA/200000/">Esquemas Eléctricos Antiguos</a>
-              <a title="Botón derecho mouse, abrir en otra pestaña" target="_blank" href="file:///T:/_GENERAL/PRODUCCION/00_DOCUMENTACI%C3%93N%20SERIES/">Esquemas Eléctricos Nuevos</a>
-            </div>
+            <h2>Accesos Rápidos</h2>
+            <!-- Para añadir un nuevo link insertalo en el archivo services/data.js -->
           </div>
 
           <div class="favoritos">
@@ -51,10 +44,11 @@
 
         <div class="cards">
           <!-- Calculo potencia frigorifica para chillers -->
-          <div class="card potencia-frigorifica">
-            <h2>Calculo Potencia Frigorifica</h2>
-            <div class="content-card">
-            <form>
+          <div class="card">
+            <div class="wrapple-card">
+              <h2>Cálculo Potencia Frigorífica</h2>
+              <div class="content-card">
+              <form>
                 <label>
                   <input type="number" class="in-small delta-t" required placeholder="Delta T">
                 </label>
@@ -77,20 +71,19 @@
               </div>
               <button class="calcular-potencia-frigorifica" value="Calcular">Calcular</button>
             </div>
-          </div>
-          <!-- Fin Calculo potencia frigorifica para chillers -->
+            </div>
 
-          <!-- Calculo Amperios -> kW y kW -> Amperios -->
-          <div class="card kwToAmps">
+            <div class="wrapple-card">
+            <!-- Calculo Amperios -> kW y kW -> Amperios -->
             <div class="card-header">
-            <h2 class="title-amps-kw">Calculo Amps -> kW</h2>
+            <h2 class="title-amps-kw">Cálculo Amps -> kW</h2>
               <label class="switch">
                 <input type="checkbox" class="select-kw-amps">
                 <div class="switch--toggle"></div>
               </label>
             </div>
             <div class="content-card">
-            <form>
+              <form>
                 <label>
                   <input type="number" class="in-small kw-amps" required placeholder="Amperaje">
                 </label>
@@ -108,9 +101,71 @@
                 </div>
               </div>
               <button class="calcular-amps" value="Calcular">Calcular</button>
+              </div>
+            </div>
+            <!-- Fin Calculo Amperios -> kW y kW -> Amperios -->
+          </div>
+          <!-- Fin Calculo potencia frigorifica para chillers -->
+
+          <!-- Calculo tiempo aproximado para calentar una cantidad litros de agua según potencia -->
+          <div class="card">
+            <div class="wrapple-card">
+              <div class="image-tank"></div>
+              <h2>Cálculo Temperatura Depósito</h2>
+              <div class="content-card-tank" style="display: flex; margin: 8px 14px; align-items: center; gap: 20px;">
+                <form style="display: flex; flex-direction: column; gap: 16px;">
+                  <label>
+                    <span>Volumen</span>
+                    <input type="number" class="in-small litros-tank" required placeholder="Litros">
+                  </label>
+                  <label>
+                    <span>Potencia</span>
+                    <input type="number" class="in-small potencia-tank" required placeholder="kW">
+                  </label>
+                  <label>
+                    <span>Delta T.</span>
+                    <input type="number" class="in-small delta-t-tank" required placeholder="ºC">
+                  </label>
+                </form>
+                <div class="tank-result" style="background-color: var(--background-body); height: 200px; width: 50%; opacity: 0.8; border-radius: 6px; display: flex; justify-content: center; align-items: center;">
+                  ...
+                </div>
+              </div>
+              <button class="tank-calc" style="margin: 0 14px; width: 230px;">Calcular</button>
             </div>
           </div>
-          <!-- Fin Calculo Amperios -> kW y kW -> Amperios -->
+          <!-- Fin Calculo tiempo aproximado para calentar una cantidad litros de agua según potencia -->
+
+        
+        </div>
+
+        <div class="other-tools">
+          <div class="content-holydays">
+            <!-- <div class="header-vacaciones" style="display: flex; flex-direction: column; gap: 16px;"> -->
+              <div class="info-vacaciones">
+                <h3 class="vacaciones"></h3>
+                <div class="wrapple-info">
+                  <div class="info-category total-vacaciones"></div>
+                  <div class="info-category days-enjoyed-holiday"></div>
+                  <div class="info-category days-remaining-holiday"></div>
+                </div>
+                <div class="dias dias-vacaciones"></div>
+                <h3 class="vacaciones-resto"></h3>
+              </div>
+
+              <div class="info-vacaciones">
+                <h3 class="exceso"></h3>
+                <div class="wrapple-info">
+                  <div class="info-category total-exceso"></div>
+                  <div class="info-category days-enjoyed-excess"></div>
+                  <div class="info-category days-remaining-excess"></div>
+                </div>
+                <div class="dias dias-exceso"></div>
+                <h3 class="exceso-resto"></h3>
+              </div>
+            <!-- </div> -->
+
+          </div>
         </div>
        </div>
     </div>
@@ -148,6 +203,16 @@
                   <div>Favoritos</div>
                   <div><input type="checkbox" name="favoritos" class="ac-views"></div>
                 </div>
+              </div>
+              <div>
+                <div class="content-views views">
+                  <div>Vacaciones</div>
+                  <div><input type="checkbox" name="vacaciones" class="ac-views"></div>
+                </div>
+                <!-- <input class="worker" type="text"> -->
+                 <select name="worker" class="select-worker">
+                  <option value="">Seleccionar ...</option>
+                 </select>
               </div>
             </div>
 
