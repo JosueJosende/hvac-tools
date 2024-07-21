@@ -70,6 +70,7 @@ main .contenedor .buscador input {
   font-size: 1.1rem;
   padding: 0.5rem 1rem;
   margin: 0;
+  background: var(--background);
 }
 main .contenedor .buscador input:focus {
   box-shadow: 0 0 0 2px #5DD25E;
@@ -88,6 +89,9 @@ main .contenedor .tools .wrapple-shortcuts {
   width: auto;
 
 }
+main .contenedor .tools .wrapple-shortcuts h2 {
+  margin: 0 0 6px
+}
 
 
 main .contenedor .tools .links {
@@ -97,9 +101,29 @@ main .contenedor .tools .links {
   width: 280px;
 }
 
+
 main .contenedor .tools .links .externos, .links .internos {
   display: flex;
   flex-direction: column;
+}
+
+main .contenedor .tools .links .externos {
+  width: 70%;
+}
+
+main .contenedor .tools .links .externos details {
+  border-radius: 0px;
+  margin: 0;
+}
+
+main .contenedor .tools .links .externos details:first-child {
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+main .contenedor .tools .links .externos details:last-child {
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
 }
 
 main .contenedor .tools .cards {
@@ -114,8 +138,43 @@ main .contenedor .tools .cards .card {
   flex-direction: column;
   width: fit-content;
   /* border-bottom: 2px solid var(--border); */
-  width: 272px;
+  width: 292px;
+  gap: 16px
 }
+
+
+
+main .contenedor .tools .cards .card .wrapple-card {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+main .contenedor .tools .cards .wrapple-card .image-tank {
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+  height: 100%;
+  opacity: 0.2;
+  background: url(./deposito.png) no-repeat center center;
+  background-size: contain;
+  z-index: -1;
+}
+
+main .contenedor .tools .cards .card .wrapple-card  h2 {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+}
+main .contenedor .tools .cards .card .wrapple-card button {
+  background: var(--focus);
+  font-weight: 600;
+}
+
+
 main .contenedor .tools .cards .card .card-header {
   display: flex;
   justify-content: space-between;
@@ -169,7 +228,7 @@ form {
   border-radius: 15px;
   overflow: hidden;
   position: relative;
-  z-index: -1;
+  z-index: 1;
   cursor: pointer;
 }
 .switch input[type="checkbox"] {
@@ -304,6 +363,14 @@ footer .config .config-popover .wrapple-contenidos .config-content .views {
   justify-content: space-between;
 }
 
+footer .config select {
+  padding: 6px; border: 1px solid var(--border); width: 98%; font-size: 0.7rem
+}
+footer .config select:focus {
+  outline: none;
+  box-shadow: none;
+}
+
 
 ::view-transition-group(root) {
     animation-timing-function: var(--expo-out);
@@ -347,3 +414,75 @@ footer .config .config-popover .wrapple-contenidos .config-content .views {
   border: 1px solid var(--border);
   background: var(--background-alt);
 }
+
+main .contenedor .tools .other-tools {
+  min-width: 280px;
+}
+
+main .contenedor .tools .other-tools .content-holydays {
+  display: flex; flex-direction: column; gap: 16px;
+}
+main .contenedor .tools .other-tools .content-holydays .info-vacaciones {
+  background: var(--background);
+    padding: 0 12px 6px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+main .contenedor .tools .other-tools .content-holydays h3 {
+  /* margin: 6px 0 */
+}
+main .contenedor .tools .other-tools .content-holydays h3 span {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--primary);
+  border-bottom: 1px solid var(--primary);
+  background: var(--background-body);
+  padding: 2px 10px 4px;
+  line-height: 100%;
+  margin-right: 5px;
+  border-radius: 5px;
+}
+
+main .contenedor .tools .other-tools .content-holydays h3 .libres {
+  background: var(--focus);
+}
+
+main .contenedor .tools .other-tools .content-holydays .wrapple-info {
+  display: flex; justify-content: space-between;
+}
+main .contenedor .tools .other-tools .content-holydays .wrapple-info .info-category {
+  font-size: 1.4rem; font-weight: 600
+}
+main .contenedor .tools .other-tools .content-holydays .dias {
+  margin: 0 12px
+}
+main .contenedor .tools .other-tools .content-holydays .dias .contenedor-vacaciones {
+  display: flex; 
+  padding-bottom: 5px;
+}
+main .contenedor .tools .other-tools .content-holydays .dias .contenedor-vacaciones .mes-vacaciones {
+  width: 65px;
+  margin-top: 5px;
+}
+main .contenedor .tools .other-tools .content-holydays .dias .contenedor-vacaciones  ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  gap: 5px;
+  width: calc(100% - 65px);
+}
+main .contenedor .tools .other-tools .content-holydays .dias .contenedor-vacaciones  ul li {
+  padding: 4px;
+  width: 14px;
+  text-align: center;
+  border: 1px solid #000;
+}
+
+
+
+
+
+
+  

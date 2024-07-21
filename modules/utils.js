@@ -2,6 +2,9 @@
 export const $ = (el) => document.querySelector(el)
 export const $$ = (selector, context = document) => Array.from(context.querySelectorAll(selector))
 
+import { holidays } from './holidays.js'
+import { api, getConfigLocalStorage } from '../services/api.js'
+
 // Formateo de números
 export const format = (n, decimals) => String(n.toFixed(decimals).replace('.', ','))
 
@@ -31,4 +34,28 @@ export const calculateAmpsKw = (unidadMedida, kwAmps, pf, voltaje) => {
   }
 
   return { corriente, potenciaKW }
+}
+
+export const viewCalendar = async () => {
+  const localStorage = await getConfigLocalStorage()
+
+  if (localStorage.vacaciones && localStorage.worker !== '') {
+    const calendar = await api(`/api/holidays/${localStorage.worker}`, 'get')
+
+    if (calendar) {
+      const { vacaciones, exceso, calendario } = calendar
+      holidays({ vacaciones, exceso, calendario })
+    }
+  }
+}
+
+export const tankCalcTemp = (deltaT, volumen, potencia) => {
+  const densidadCalorifica = 4.184 / 60
+  const volDelPot = (volumen * deltaT) / potencia
+  const minutes = volDelPot * densidadCalorifica
+
+  const hours = Math.floor(minutes / 60)
+  const minutesRemaining = minutes % 60
+
+  return { minutesRemaining, hours }
 }
