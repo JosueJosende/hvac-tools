@@ -31,26 +31,6 @@ export const schemeWorkers = ['GUZMAN CAMPROVIN, MIQUEL', 'CABALLERO PLATA, JOSE
 
 export const links = [
   {
-    group: 'CAREL',
-    children: [
-      {
-        title: 'Tera',
-        url: 'https://hiplus.teraportal.com/custom-login/cl/login.html',
-        info: ''
-      },
-      {
-        title: 'KSA',
-        url: 'https://ksa.carel.com',
-        info: ''
-      },
-      {
-        title: 'c.Suite',
-        url: 'https://csuitedocs.carel.com/',
-        info: ''
-      }
-    ]
-  },
-  {
     group: 'ESQUEMAS',
     children: [
       {
@@ -68,76 +48,14 @@ export const links = [
     ]
   },
   {
-    group: 'HERRAMIENTAS',
-    children: [
-      {
-        title: 'gitmind',
-        url: 'https://gitmind.com/es/',
-        info: ''
-      }
-    ]
-  },
-  {
     group: 'RECURSOS HUMANOS',
     children: [
-      {
-        title: 'Workday',
-        url: 'https://wd103.myworkday.com/bdrthermea/d/home.htmld',
-        info: ''
-      },
-      {
-        title: 'Vacaciones',
-        url: 'file:///T:/_GENERAL/RRHH/09_VACACIONES/2024',
-        info: '',
-        icon: '🏖️ '
-      },
       {
         title: 'Hoja de vacaciones',
         url: 'file:///T:/_GENERAL/RRHH/09_VACACIONES',
         info: '',
         icon: '📅 '
-      }
-    ]
-  },
-  {
-    group: 'MICROSOFT',
-    children: [
-      {
-        title: 'Sharepoint',
-        url: 'https://bdrtg.sharepoint.com/_layouts/15/sharepoint.aspx',
-        info: ''
       },
-      {
-        title: 'Teams',
-        url: 'https://teams.microsoft.com/v2/',
-        info: ''
-      },
-      {
-        title: 'Correo',
-        url: 'https://outlook.office.com/mail/',
-        info: ''
-      },
-      {
-        title: 'Trello',
-        url: 'https://trello.com/',
-        info: ''
-      }
-    ]
-  },
-  {
-    group: 'Dto. Informático ADQA',
-    children: [
-      {
-        title: 'Incidencias',
-        url: 'https://erp.adqa.com/',
-        info: '',
-        icon: '🔧 '
-      }
-    ]
-  },
-  {
-    group: 'VIAJES Y GASTOS',
-    children: [
       {
         title: 'Notas de gastos',
         url: 'file:///T:/_GENERAL/FINANZAS',

@@ -7,19 +7,21 @@ export async function displayBookmarks(nodes) {
 
   for (const card in cards) {
     const child = cards[card][0]
-    const list = document.getElementById('bookmarkList')
+    const list = document.querySelector('.favoritos')
+    // const list = document.getElementById('bookmarkList')
 
     if (child.children) {
       // Create a card for each title
       //const cardElement = document.createElement('div')
       const cardElement = document.createElement('details')
+      cardElement.setAttribute('name', 'bookmarks')
       //cardElement.classList.add('card')
       cardElement.classList.add('detail')
       cardElement.id = `c${cards[card][0].id}`
-      cardElement.innerHTML = `<div class="card-header">
-        <div class="title h2">
-          <span class="name">${cards[card][0].title}</span
-        </div>`
+      cardElement.innerHTML = `
+        <summary class="title h2">
+          <span class="name">${cards[card][0].title}</span>
+        </summary>`
 
       content(child, cardElement, false)
       list.appendChild(cardElement)

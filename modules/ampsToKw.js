@@ -60,12 +60,12 @@ export const selectKwAmps = (element) => {
   voltaje.value = null
 
   if (checked) {
-    titleAmpKw.textContent = 'Calculo kW -> Amps'
+    titleAmpKw.textContent = 'Calculo kW → Amps'
     kwAmps.placeholder = 'Kilovatios'
     textAmpKw.textContent = 'Amperaje'
     $('.valor-amperaje').textContent = '0,00 A'
   } else {
-    titleAmpKw.textContent = 'Calculo Amps -> kW'
+    titleAmpKw.textContent = 'Calculo Amps → kW'
     textAmpKw.textContent = 'Kilovatios'
     kwAmps.placeholder = 'Amperaje'
     $('.valor-amperaje').textContent = '0,00 kW'

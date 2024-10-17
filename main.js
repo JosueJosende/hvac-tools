@@ -1,15 +1,28 @@
 import { $, viewCalendar } from './modules/utils.js'
 import { potenciaFrigorifica } from './modules/potenciaFrigorifica.js'
 import { ampsToKw, selectKwAmps } from './modules/ampsToKw.js'
+import { selectTempOhms, selectProbeTemp, calcTempOhms } from './modules/tempToOhms.js'
 import { tankCalc } from './modules/tankCalc.js'
 import { search } from './modules/buscador.js'
 import { config } from './modules/config.js'
 import { currentTheme } from './modules/themeSelector.js'
 import { links } from './services/data.js'
+import { displayBookmarks } from './modules/bookmarks.js'
+
+document.addEventListener('DOMContentLoaded', function () {
+  // Recuperar bookmarks
+  chrome.bookmarks.getTree(function (bookmarkTreeNodes) {
+    displayBookmarks(bookmarkTreeNodes)
+  })
+  
+})
 
 document.documentElement.className = currentTheme
 
 document.addEventListener('DOMContentLoaded', function () {
+  // Mostrar "tool" por defecto
+  // $('.view-tools').style.display = 'flex'
+
   // Recuperar links
   links.forEach((link) => {
     const group = document.createElement('div')
@@ -41,28 +54,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     $('.links').appendChild(group)
   })
-  // Recuperar bookmarks
-  /* chrome.bookmarks.getTree(function (bookmarkTreeNodes) {
-    displayBookmarks(bookmarkTreeNodes)
-  }) */
 })
 
-/* const localStorage = await getConfigLocalStorage()
 
-if (localStorage.vacaciones && localStorage.worker !== '') {
-  const calendar = await api(`/api/holidays/${localStorage.worker}`, 'get')
-  const { vacaciones, exceso, calendario } = calendar
 
-  holidays({ vacaciones, exceso, calendario })
-} */
+// viewCalendar()
 
-viewCalendar()
-
-/* const buscadorSeleccionado = JSON.parse(localStorage.getItem('buscador'))
-$('.icon-search').innerHTML = buscadorSeleccionado['motor-icon']
-
-$('.search-selected').classList.remove('search-selected')
-$(`.${buscadorSeleccionado['motor-name']}`).classList.add('search-selected') */
 
 // Escucha el evento click en el botón de calcular potencia frigorífica
 $('.calcular-potencia-frigorifica').addEventListener('click', () => potenciaFrigorifica())
@@ -79,3 +76,20 @@ $('.tank-calc').addEventListener('click', () => tankCalc())
 $('.search').addEventListener('keydown', (event) => search(event))
 
 $('.config').addEventListener('click', () => config())
+
+// Escucha el evento del click al presionar el botón de la herramienta de modbus
+/*$('#modbus-tool').addEventListener('click', () => {
+  // Mostrar el contenido de la herramienta de modbus
+  $('.view-modbus').style.display = 'flex'
+  // Ocultar el contenido de la herramienta de calculadora
+  $('.view-tools').style.display = 'none'
+
+  // Cerramos el modal de configuración 
+  config()
+
+  // Llamamos a la función que se encaraga de gestionar el contenido de la herramienta de modbus
+})*/
+
+$('.select-temp2ohms').addEventListener('click', (e) => selectTempOhms(e))
+$('.select-probe-temp').addEventListener('click', (e) => selectProbeTemp(e))
+$('.input-temp-ohms').addEventListener('change', (e) => calcTempOhms(e))

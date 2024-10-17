@@ -13,7 +13,7 @@
   <header class="header">
     <div class="configuracion">
       <div class="content-config">
-        Configuración
+        ...
       </div>
     </div>
     <div class="logo">
@@ -29,7 +29,7 @@
         <input type="text" class="search">
       </div>
       
-      <div class="tools">
+      <div class="section-tool view-tools tools">
         <!-- Accesos rapidos -->
         <div class="wrapple-shortcuts">
           <div class="links">
@@ -38,7 +38,7 @@
           </div>
 
           <div class="favoritos">
-            <h2>Favoritos</h2>
+            <h2>Bookmarks</h2>
           </div>
         </div>
 
@@ -76,7 +76,7 @@
             <div class="wrapple-card">
             <!-- Calculo Amperios -> kW y kW -> Amperios -->
             <div class="card-header">
-            <h2 class="title-amps-kw">Cálculo Amps -> kW</h2>
+            <h2 class="title-amps-kw">Cálculo Amps → kW</h2>              
               <label class="switch">
                 <input type="checkbox" class="select-kw-amps">
                 <div class="switch--toggle"></div>
@@ -105,6 +105,7 @@
             </div>
             <!-- Fin Calculo Amperios -> kW y kW -> Amperios -->
           </div>
+          
           <!-- Fin Calculo potencia frigorifica para chillers -->
 
           <!-- Calculo tiempo aproximado para calentar una cantidad litros de agua según potencia -->
@@ -136,12 +137,65 @@
           </div>
           <!-- Fin Calculo tiempo aproximado para calentar una cantidad litros de agua según potencia -->
 
+
+          <div class="card">
+            <div class="wrapple-card">
+              <div class="card-header">
+                <h2 class="title-temp2ohms">Temperatura → kΩ</h2> 
+                <label class="switch">
+                  <input type="checkbox" class="select-temp2ohms">
+                  <div class="switch--toggle"></div>
+                </label>
+              </div>
+
+              <div class="content-card" style="flex-direction: row; justify-content: space-around; align-items: center;">
+                <form style="width: 150px;">
+                  <label>
+                    <span class="title-input">Temperatura</span>
+                    <input type="number" value="25.0" step="0.1" min="-22" max="150" class="input-temp-ohms" style="width: 65px;">
+                  </label>
+                </form>
+                <div class="resultado-temp-ohms">10.0kΩ</div>
+              </div>
+
+
+              <div class="card-header">
+                <h2 class="type-probe">NTC 10K@25ºC / &beta; 3435</h2>
+                <label class="switch">
+                  <input type="checkbox" class="select-probe-temp">
+                  <div class="switch--toggle"></div>
+                </label>
+              </div>
+
+              
+            </div>
+          </div>
+
+
+          <div class="card">
+            <div class="wrapple-card">
+              <div class="card-header" style="display: flex; flex-direction: column; gap: 8px;">
+                <h2 class="title-voltsToBar">Voltios → Bar</h2> 
+
+                <div class="wrapper-range" style="width: 100%;">
+                  <div class="values" style="display: flex; align-items: end;gap:8px; justify-content: center;">
+                    <span class="volts">0.5</span>
+                    <small>v.</small>
+                    /
+                    <span class="bars">18</span>
+                    <small>bar</small>
+                  </div>
+                  <input class="range" type="range" value="0" min="0.5" max="4.5" step="0.1" onChange="rangeSlide(this.value)" onmousemove="rangeSlide(this.value)">
+                </div>
+              </div>
+            </div>
+          </div>
+
         
         </div>
 
-        <div class="other-tools">
-          <div class="content-holydays">
-            <!-- <div class="header-vacaciones" style="display: flex; flex-direction: column; gap: 16px;"> -->
+        <!--<div class="other-tools">
+           <div class="content-holydays">
               <div class="info-vacaciones">
                 <h3 class="vacaciones"></h3>
                 <div class="wrapple-info">
@@ -163,11 +217,9 @@
                 <div class="dias dias-exceso"></div>
                 <h3 class="exceso-resto"></h3>
               </div>
-            <!-- </div> -->
-
           </div>
-        </div>
-       </div>
+        </div>-->
+      </div>
     </div>
 
     <footer>

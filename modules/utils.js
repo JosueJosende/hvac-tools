@@ -59,3 +59,23 @@ export const tankCalcTemp = (deltaT, volumen, potencia) => {
 
   return { minutesRemaining, hours }
 }
+
+export const ohmiosATemperatura = (resistencia, value = 10, beta) => {
+  const T0 = 298.15; // Temperatura nominal en Kelvin (25°C)
+
+  // Cálculo de la temperatura usando la ecuación de Steinhart-Hart simplificada
+  const steinhart = Math.log((Number(value) * 1000) / resistencia) / beta + 1 / T0;
+  const temperaturaCelsius = (1 / steinhart) - 273.15;
+
+  return temperaturaCelsius.toFixed(1);
+}
+
+export const temperaturaAOhmios = (resistencia, value = 25, beta) => {  
+
+  const T0 = 298.15; // Temperatura nominal en Kelvin
+
+  const temperaturaKelvin = Number(value) + 273.15;
+  const ohomios = resistencia * Math.exp(beta * (1/temperaturaKelvin - 1/T0));
+
+  return (ohomios / 1000).toFixed(1);
+}

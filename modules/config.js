@@ -7,7 +7,7 @@ let status = 'closed'
 
 export const config = () => {
   if (status === 'closed') {
-    $('.configuracion').style.height = '140px'
+    $('.configuracion').style.height = '102px'
     $('.content-config').style.display = 'flex'
     status = 'open'
   } else {
