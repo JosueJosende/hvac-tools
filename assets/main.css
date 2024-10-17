@@ -1,3 +1,7 @@
+body {
+  zoom: 100%;
+  font-size: .8rem;
+}
 .header {
   position: fixed;
     width: 100%;
@@ -50,7 +54,7 @@
 
 
 input[type=number] {
-  color: gold;
+  color: goldenrod;
   font-weight: 600;
   font-size: 1rem;
 }
@@ -67,7 +71,7 @@ main {
 main .contenedor {
   display: flex;
     flex-direction: column;
-    height: 100%;
+    height: calc(100vh - 100px);
     margin-top: 44px;
 }
 
@@ -163,18 +167,24 @@ main .contenedor .tools .links .externos details:last-child {
 }
 
 main .contenedor .tools .cards {
-  display: grid;
+  /* display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
+    gap: 16px; */
+  columns: 300px;
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  position: relative;
 }
 
 main .contenedor .tools .cards .card {
-  display: flex;
+  /* display: flex;
   flex-direction: column;
   width: fit-content;
-  /* border-bottom: 2px solid var(--border); */
-  width: 292px;
-  gap: 16px
+  width: 100%;
+  gap: 16px */
+  overflow: hidden;
+  margin-bottom: 16px;
 }
 
 
@@ -186,6 +196,14 @@ main .contenedor .tools .cards .card .wrapple-card {
   padding: 12px;
   position: relative;
   z-index: 1;
+
+  .type-probe {
+
+    &:hover {
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  }
 }
 
 main .contenedor .tools .cards .wrapple-card .image-tank {
@@ -204,6 +222,7 @@ main .contenedor .tools .cards .card .wrapple-card  h2 {
   margin: 0;
   font-size: 1rem;
   color: #dadada;
+  font-weight: 400;
 }
 main .contenedor .tools .cards .card .wrapple-card button {
   background: var(--focus);
@@ -224,7 +243,7 @@ main .contenedor .tools .cards .card .content-card {
   flex-direction: column;
   justify-content: space-between;
   flex: 1;
-  padding: 12px 0;
+  padding: 25px 0 0 0;
 
   .temp-ohms {
     width: 50px;
@@ -551,7 +570,7 @@ main .contenedor .tools .other-tools .content-holydays .dias .contenedor-vacacio
   color: #999;
   font-weight: 400;
 }
-.range {
+.range-bar {
   width: 85%;
   height: 0px;
   -webkit-appearance: none;
@@ -565,7 +584,7 @@ main .contenedor .tools .other-tools .content-holydays .dias .contenedor-vacacio
     box-shadow: inset 0 0 5px rgba(0, 0, 0, 1);
   }
 }
-.range::-webkit-slider-thumb {
+.range-bar::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 15px;
   height: 15px;

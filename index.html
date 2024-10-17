@@ -48,65 +48,65 @@
             <div class="wrapple-card">
               <h2>Cálculo Potencia Frigorífica</h2>
               <div class="content-card">
-              <form>
-                <label>
-                  <input type="number" class="in-small delta-t" required placeholder="Delta T">
-                </label>
-                <label>
-                  <input type="number" class="in-small m3" required placeholder="m³/h.">
-                </label>
-                <label>
-                  <input type="number" class="in-small potencia-consumida" placeholder="Potencia">
-                </label>
-              </form>
-              <div class="resultados">
-                <div class="wrapple-resultados">
-                  <div class="text">Pot. Frigorifica: </div>
-                  <div class="val valor-potencia-frigorifica">0.00 kW</div>
+                <form>
+                  <label>
+                    <input type="number" class="in-small delta-t" required placeholder="Delta T">
+                  </label>
+                  <label>
+                    <input type="number" class="in-small m3" required placeholder="m³/h.">
+                  </label>
+                  <label>
+                    <input type="number" class="in-small potencia-consumida" placeholder="Potencia">
+                  </label>
+                </form>
+                <div class="resultados">
+                  <div class="wrapple-resultados">
+                    <div class="text">Pot. Frigorifica: </div>
+                    <div class="val valor-potencia-frigorifica">0.00 kW</div>
+                  </div>
+                  <div class="wrapple-resultados">
+                    <div class="text">ERR / COP: </div>
+                    <div class="val valor-cop-err">0.00 k</div>
+                  </div>
                 </div>
-                <div class="wrapple-resultados">
-                  <div class="text">ERR / COP: </div>
-                  <div class="val valor-cop-err">0.00 k</div>
-                </div>
+                <button class="calcular-potencia-frigorifica" value="Calcular">Calcular</button>
               </div>
-              <button class="calcular-potencia-frigorifica" value="Calcular">Calcular</button>
-            </div>
-            </div>
-
-            <div class="wrapple-card">
-            <!-- Calculo Amperios -> kW y kW -> Amperios -->
-            <div class="card-header">
-            <h2 class="title-amps-kw">Cálculo Amps → kW</h2>              
-              <label class="switch">
-                <input type="checkbox" class="select-kw-amps">
-                <div class="switch--toggle"></div>
-              </label>
-            </div>
-            <div class="content-card">
-              <form>
-                <label>
-                  <input type="number" class="in-small kw-amps" required placeholder="Amperaje">
-                </label>
-                <label>
-                  <input type="number" class="in-small voltaje" required placeholder="Voltaje">
-                </label>
-                <label>
-                  <input type="number" class="in-small pf" required placeholder="Factor de Potencia">
-                </label>
-              </form>
-              <div class="resultados">
-                <div class="wrapple-resultados">
-                  <div class="text text-amp-kw">Kilovatios </div>
-                  <div class="val valor-amperaje">0.00 kW</div>
-                </div>
               </div>
-              <button class="calcular-amps" value="Calcular">Calcular</button>
-              </div>
-            </div>
-            <!-- Fin Calculo Amperios -> kW y kW -> Amperios -->
           </div>
           
           <!-- Fin Calculo potencia frigorifica para chillers -->
+
+          <div class="card">
+            <div class="wrapple-card">
+              <div class="card-header">
+                <h2 class="title-amps-kw">Cálculo Amps → kW</h2>              
+                <label class="switch">
+                  <input type="checkbox" class="select-kw-amps">
+                  <div class="switch--toggle"></div>
+                </label>
+              </div>
+              <div class="content-card">
+                <form>
+                  <label>
+                    <input type="number" class="in-small kw-amps" required placeholder="Amperaje">
+                  </label>
+                  <label>
+                    <input type="number" class="in-small voltaje" required placeholder="Voltaje">
+                  </label>
+                  <label>
+                    <input type="number" class="in-small pf" required placeholder="Factor de Potencia">
+                  </label>
+                </form>
+                <div class="resultados">
+                  <div class="wrapple-resultados">
+                    <div class="text text-amp-kw">Kilovatios </div>
+                    <div class="val valor-amperaje">0.00 kW</div>
+                  </div>
+                </div>
+                <button class="calcular-amps" value="Calcular">Calcular</button>
+              </div>
+            </div>
+          </div>
 
           <!-- Calculo tiempo aproximado para calentar una cantidad litros de agua según potencia -->
           <div class="card">
@@ -149,24 +149,17 @@
               </div>
 
               <div class="content-card" style="flex-direction: row; justify-content: space-around; align-items: center;">
-                <form style="width: 150px;">
+                <form style="width: 120px;">
                   <label>
                     <span class="title-input">Temperatura</span>
                     <input type="number" value="25.0" step="0.1" min="-22" max="150" class="input-temp-ohms" style="width: 65px;">
                   </label>
                 </form>
-                <div class="resultado-temp-ohms">10.0kΩ</div>
+                <div style="display: flex; flex-direction: column; align-items: end;">
+                  <div class="resultado-temp-ohms">10.0 kΩ</div>
+                  <small class="type-probe select-probe-temp">NTC 10K@25ºC / &beta; 3435</small>
+                </div>
               </div>
-
-
-              <div class="card-header">
-                <h2 class="type-probe">NTC 10K@25ºC / &beta; 3435</h2>
-                <label class="switch">
-                  <input type="checkbox" class="select-probe-temp">
-                  <div class="switch--toggle"></div>
-                </label>
-              </div>
-
               
             </div>
           </div>
@@ -174,18 +167,21 @@
 
           <div class="card">
             <div class="wrapple-card">
-              <div class="card-header" style="display: flex; flex-direction: column; gap: 8px;">
+              <div class="card-header" style="display: flex; flex-direction: column; gap: 8px; align-items: start;">
                 <h2 class="title-voltsToBar">Voltios → Bar</h2> 
 
-                <div class="wrapper-range" style="width: 100%;">
-                  <div class="values" style="display: flex; align-items: end;gap:8px; justify-content: center;">
-                    <span class="volts">0.5</span>
+                <div class="wrapper-range" style="width: 100%; padding-top: 20px;">
+                  <div class="values" style="display: flex; align-items: baseline;gap:4px; justify-content: center; font-size: 1.3rem; font-weight: 600; padding-bottom: 12px;">
+                    <span class="volts">0,5</span>
                     <small>v.</small>
                     /
-                    <span class="bars">18</span>
+                    <span class="bars">0,0</span>
                     <small>bar</small>
                   </div>
-                  <input class="range" type="range" value="0" min="0.5" max="4.5" step="0.1" onChange="rangeSlide(this.value)" onmousemove="rangeSlide(this.value)">
+                  <div style="display: flex; flex-direction: column; align-items: center;">
+                    <input class="range-bar" type="range" value="0" min="0.5" max="4.5" step="0.1"">
+                    <small class="transducer">Transducer: 0 - <span class="transducer-range" style="color: goldenrod">34,6</span> bar</small>
+                  </div>
                 </div>
               </div>
             </div>

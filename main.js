@@ -3,6 +3,7 @@ import { potenciaFrigorifica } from './modules/potenciaFrigorifica.js'
 import { ampsToKw, selectKwAmps } from './modules/ampsToKw.js'
 import { selectTempOhms, selectProbeTemp, calcTempOhms } from './modules/tempToOhms.js'
 import { tankCalc } from './modules/tankCalc.js'
+import { voltsToBar, changeTransducer } from './modules/voltsToBar.js'
 import { search } from './modules/buscador.js'
 import { config } from './modules/config.js'
 import { currentTheme } from './modules/themeSelector.js'
@@ -14,7 +15,6 @@ document.addEventListener('DOMContentLoaded', function () {
   chrome.bookmarks.getTree(function (bookmarkTreeNodes) {
     displayBookmarks(bookmarkTreeNodes)
   })
-  
 })
 
 document.documentElement.className = currentTheme
@@ -56,10 +56,7 @@ document.addEventListener('DOMContentLoaded', function () {
   })
 })
 
-
-
 // viewCalendar()
-
 
 // Escucha el evento click en el botón de calcular potencia frigorífica
 $('.calcular-potencia-frigorifica').addEventListener('click', () => potenciaFrigorifica())
@@ -93,3 +90,6 @@ $('.config').addEventListener('click', () => config())
 $('.select-temp2ohms').addEventListener('click', (e) => selectTempOhms(e))
 $('.select-probe-temp').addEventListener('click', (e) => selectProbeTemp(e))
 $('.input-temp-ohms').addEventListener('change', (e) => calcTempOhms(e))
+
+$('.range-bar').addEventListener('change', (e) => voltsToBar(Number(e.target.value)))
+$('.transducer').addEventListener('click', () => changeTransducer())
