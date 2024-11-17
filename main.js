@@ -9,6 +9,7 @@ import { config } from './modules/config.js'
 import { currentTheme } from './modules/themeSelector.js'
 import { links } from './services/data.js'
 import { displayBookmarks } from './modules/bookmarks.js'
+import { api } from './services/api.js'
 
 document.addEventListener('DOMContentLoaded', function () {
   // Recuperar bookmarks
@@ -93,3 +94,30 @@ $('.input-temp-ohms').addEventListener('change', (e) => calcTempOhms(e))
 
 $('.range-bar').addEventListener('change', (e) => voltsToBar(Number(e.target.value)))
 $('.transducer').addEventListener('click', () => changeTransducer())
+
+const $rps = $('.ia-rps')
+const $text = $('.ia-text')
+const $tent = $('.ia-tent')
+
+const $valRps = $('.value-ia-rps')
+const $valText = $('.value-ia-text')
+const $valTent = $('.value-ia-tent')
+
+$rps.addEventListener('change', () => {
+  $valRps.textContent = $rps.value
+  resultPredict()
+})
+
+$text.addEventListener('change', () => {
+  $valText.textContent = $text.value
+  resultPredict()
+})
+
+$tent.addEventListener('change', () => {
+  $valTent.textContent = $tent.value
+  resultPredict()
+})
+
+const resultPredict = () => {
+  api(`/api/results?rps=${$rps.value}&tmpExt=${$text.value}&tempWater=${$tent.value}`)
+}

@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:2500'
+const API_URL = 'http://localhost:8410'
 
 export const api = async (path, action = 'get') => {
   const url = `${API_URL}${path}`
